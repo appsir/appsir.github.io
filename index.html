@@ -14,317 +14,176 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/os.css">
+<link rel="stylesheet" href="assets/screen.css">
 </head>
 <body>
 
-  <div class="monitor" id="monitor">
-  <img class="frame" id="frame" src="images/os/monitor.png" alt="" width="759" height="591">
-  <button class="power" id="power" type="button" aria-label="Power button"></button>
+<div class="monitor" id="monitor">
+<img class="frame" id="frame" src="images/os/monitor.png" alt="" width="759" height="591">
+<button class="power" id="power" type="button" aria-label="Power button"></button>
 
-  <div class="screen" id="screen">
-    <h1 class="sr-only">AppSir Games ~ Official Homepage</h1>
+<div class="screen" id="screen">
+<h1 class="sr-only">AppSir Games ~ Official Homepage</h1>
 
-    <nav class="icons" aria-label="Desktop">
-      <a class="icon" href="#welcome" data-open="welcome"><img src="images/os/p-puter.png" alt=""><span>Welcome</span></a>
-      <a class="icon" href="#games" data-open="games"><img src="images/os/p-games.png" alt=""><span>My Games</span></a>
-      <a class="icon" href="#lore" data-open="lore"><img src="images/os/p-note.png" alt=""><span>readme.txt</span></a>
-      <a class="icon" href="#pet" data-open="pet"><img src="images/os/ic-pet.png" alt="" class="cat"><span>pet.exe</span></a>
-      <a class="icon" href="#guestbook" data-open="guestbook"><img src="images/os/p-mail.png" alt=""><span>Guestbook</span></a>
-      <a class="icon" href="#links" data-open="links"><img src="images/os/p-web.png" alt=""><span>Links</span></a>
-      <a class="icon" href="#control" data-open="control"><img src="images/os/p-disk.png" alt=""><span>Control Panel</span></a>
-      <a class="icon trash" href="#trash" data-open="trash"><img src="images/os/p-trash.png" alt=""><span>Recycle Bin</span></a>
-      <a class="icon" href="#micro" data-open="micro" id="ic-micro" hidden><img src="images/os/p-joy.png" alt=""><span>microgame.exe</span></a>
-    </nav>
-
-    <div class="windows">
-
-    <section class="win w-games open" id="games" data-title="My Games">
-      <div class="bar"><span>My Games</span><div class="ctl"><button type="button" class="min" aria-label="Minimize">_</button><button type="button" class="x" aria-label="Close">x</button></div></div>
-      <div class="body">
-      <p class="lead">13 games out now, including 4 retro homebrew cartridges. Pick one up!</p>
-      <div class="items">
-      <article class="item">
-        <img class="cover" src="images/cursedgamedevsimulator.png" alt="Cursed Game Dev Simulator" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>Cursed Game Dev Simulator <span class="tag">NEW!</span></h3>
-          <div class="meta"><b>2026</b> Dev Tycoon</div>
-          <p>Survive the horrors of being an indie game developer. Make games and keep your sanity intact as the world ends.</p>
-          <div class="stores"><a href="https://apps.apple.com/us/app/cursed-game-dev-simulator/id6818708707" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download Cursed Game Dev Simulator on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.cursedgamedevsim" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get Cursed Game Dev Simulator on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="cursed-game-dev-simulator.html">More info &raquo;</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/preparedness-pals.png" alt="Preparedness Pals: Nuclear Survival" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>Preparedness Pals: Nuclear Survival <span class="tag">NEW!</span></h3>
-          <div class="meta"><b>2026</b> Windows / Mac / Linux</div>
-          <p>Join your favorite pals in a cheerful edutainment horror game about a very real nightmare. Let&#x27;s learn with AIDE!</p>
-          <a class="btn95 wide" href="https://appsir.itch.io/preparedness-pals-nuclear-survival" target="_blank" rel="noopener">Get it on itch.io</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/climb-knight.png" alt="Climb Knight" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>Climb Knight</h3>
-          <div class="meta"><b>2024</b> LCD Arcade</div>
-          <p>A one-button arcade climber with LCD-style graphics. See how high you can climb on the global leaderboard.</p>
-          <div class="stores"><a href="https://apps.apple.com/us/app/climb-knight/id6698880397" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download Climb Knight on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.climbknight" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get Climb Knight on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="climbknight.html">More info &raquo;</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/spooky-pixel-hero.png" alt="Spooky Pixel Hero" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>Spooky Pixel Hero</h3>
-          <div class="meta"><b>2024</b> Horror Platformer</div>
-          <p>A secret organization hires you to fix a lost platformer from 1976. It seems too advanced for its time.</p>
-          <div class="stores"><a href="https://apps.apple.com/us/app/spooky-pixel-hero/id6504471206" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download Spooky Pixel Hero on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.spookypixelhero" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get Spooky Pixel Hero on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="spooky-pixel-hero.html">More info &raquo;</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/dere-vengeance.png" alt="DERE Vengeance" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>DERE Vengeance</h3>
-          <div class="meta"><b>2023</b> Precision Platformer</div>
-          <p>The third DERE game. A hard platformer where the game talks to you.</p>
-          <div class="stores"><a href="https://apps.apple.com/app/dere-vengeance/id6447456585" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download DERE Vengeance on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.derevengeancegp" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get DERE Vengeance on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="https://www.appsirgames.com/p/dere-vengeance.html" target="_blank" rel="noopener">Official page &raquo;</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/puzzling-peaks-exe.png" alt="Puzzling Peaks EXE" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>Puzzling Peaks EXE</h3>
-          <div class="meta"><b>2020</b> Physics Puzzler</div>
-          <p>Knightly can&#x27;t move on his own, so you rotate platforms to launch him. Over 100 levels.</p>
-          <div class="stores"><a href="https://apps.apple.com/us/app/puzzling-peaks-exe/id1536616702" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download Puzzling Peaks EXE on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.puzzlingpeaksgame" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get Puzzling Peaks EXE on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="https://www.appsirgames.com/p/puzzling-peaks-exe.html" target="_blank" rel="noopener">Official page &raquo;</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/hopbound.png" alt="HopBound" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>HopBound</h3>
-          <div class="meta"><b>2020</b> Endless Runner</div>
-          <p>A psychological horror platformer and endless runner, set two years after DERE EVIL EXE.</p>
-          <div class="stores"><a href="https://apps.apple.com/us/app/hopbound/id1499147637?ls=1" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download HopBound on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.hopboundgp" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get HopBound on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="https://www.appsirgames.com/p/hopbound.html" target="_blank" rel="noopener">Official page &raquo;</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/dere-evil-exe.png" alt="DERE EVIL EXE" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>DERE EVIL EXE</h3>
-          <div class="meta"><b>2018</b> Meta Horror</div>
-          <p>Save the princess. Don&#x27;t trust the developer. A retro platformer that turns into a meta-horror game.</p>
-          <div class="stores"><a href="https://itunes.apple.com/us/app/dere-evil-exe/id1382655034" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download DERE EVIL EXE on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.dereevilexegp" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get DERE EVIL EXE on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="https://www.appsirgames.com/p/dere-evil-exe.html" target="_blank" rel="noopener">Official page &raquo;</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/dere-exe-rebirth-of-horror.png" alt="DERE EXE: Rebirth of Horror" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>DERE EXE: Rebirth of Horror</h3>
-          <div class="meta"><b>2017</b> Retro Horror</div>
-          <p>The first DERE game and the prequel to DERE EVIL EXE. A puzzle platformer with a horror story inside it.</p>
-          <div class="stores"><a href="https://apps.apple.com/us/app/dere-exe-rebirth-of-horror/id1328134675" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download DERE EXE: Rebirth of Horror on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.dereexerebirthofhorror" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get DERE EXE: Rebirth of Horror on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="https://www.appsirgames.com/p/dere-exe-rebirth-of-horror.html" target="_blank" rel="noopener">Official page &raquo;</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/phobos-dere-gb.png" alt="PHOBOS DERE .GB" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>PHOBOS DERE .GB</h3>
-          <div class="meta"><b>Homebrew</b> Game Boy</div>
-          <p>A Game Boy cartridge haunted by a malignant force. A guilt-ridden scientist relives the nightmares of his past.</p>
-          <a class="btn95 wide" href="https://appsir.itch.io/phobos-dere-gb" target="_blank" rel="noopener">Get it on itch.io</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/proto-dere-nes.png" alt="PROTO DERE .NES" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>PROTO DERE .NES</h3>
-          <div class="meta"><b>Homebrew</b> NES</div>
-          <p>A lost NES prototype of DERE EVIL EXE, dumped from a damaged cartridge. Filled with glitches.</p>
-          <a class="btn95 wide" href="https://appsir.itch.io/proto-dere-nes" target="_blank" rel="noopener">Get it on itch.io</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/prima-dere-zx.png" alt="PRIMA DERE ZX" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>PRIMA DERE ZX</h3>
-          <div class="meta"><b>Homebrew</b> ZX Spectrum</div>
-          <p>1982. The Institute begins its experiments on an 8-bit platformer. Find the lost cassette tapes to win.</p>
-          <a class="btn95 wide" href="https://appsir.itch.io/prima-dere-zx" target="_blank" rel="noopener">Get it on itch.io</a>
-        </div>
-      </article>
-      <article class="item">
-        <img class="cover" src="images/spooky-smiley.png" alt="Spooky Smiley" width="315" height="250" loading="lazy">
-        <div class="item-info">
-          <h3>Spooky Smiley</h3>
-          <div class="meta"><b>Homebrew</b> Atari 2600</div>
-          <p>An unlabeled Atari 2600 cartridge. Go for the high score. Something is following you.</p>
-          <a class="btn95 wide" href="https://appsir.itch.io/spooky-smiley" target="_blank" rel="noopener">Get it on itch.io</a>
-        </div>
-      </article>
-
-      </div>
-      </div>
-      <div class="foot"></div>
-    </section>
-
-    <section class="win w-welcome open" id="welcome" data-title="Welcome">
-      <div class="bar"><span>Welcome!!</span><div class="ctl"><button type="button" class="min" aria-label="Minimize">_</button><button type="button" class="x" aria-label="Close">x</button></div></div>
-      <div class="body">
-        <img class="aide" src="images/aide.png" alt="AIDE" width="80" height="92">
-        <h2>Hi!! Welcome to the AppSir homepage!</h2>
-        <p>We make retro horror games with intertwined stories. Most of them are on the App Store and Google Play, and the old cartridges live on itch.io.</p>
-        <p>Click around. Open things. Adopt a pet. Sign the guestbook before you go, and <span class="blink">set her free</span>.</p>
-      </div>
-      <div class="foot"></div>
-    </section>
-
-    <section class="win w-pet open" id="pet" data-title="pet.exe">
-      <div class="bar"><span>pet.exe</span><div class="ctl"><button type="button" class="min" aria-label="Minimize">_</button><button type="button" class="x" aria-label="Close">x</button></div></div>
-      <div class="body">
-        <iframe src="https://appsirgames.neocities.org/pets/pet.html?p=cat&amp;n=Tommy&amp;d=2026-11-24&amp;r=3" width="200" height="180" frameborder="0" scrolling="no" title="Tommy the AppSir pet"></iframe>
-        <p>This is Tommy. Feed him, pat him, play with him. He loves hide-and-seek and he is very bad at it.</p>
-        <p>Got a homepage? Adopt your own pet. There are 17, including a robot, a knight and a very brave potato.</p>
-        <a class="btn95" href="https://appsirgames.neocities.org/pets/" target="_blank" rel="noopener">Adopt a pet</a>
-      </div>
-      <div class="foot"></div>
-    </section>
-
-    <section class="win w-lore" id="lore" data-title="readme.txt">
-      <div class="bar"><span>readme.txt - Notepad</span><div class="ctl"><button type="button" class="min" aria-label="Minimize">_</button><button type="button" class="x" aria-label="Close">x</button></div></div>
-      <div class="body">
-<pre>THE APPSIRVERSE
-===============
-
-Some of these games share a secret.
-
-Every game is connected.
-
-Each one stands alone. Together, they tell one story.
-
-&gt; AIDE.exe --status
-  KNIGHTLY ....... LOCATED
-  PRINCESS ....... <span class="warn">UNKNOWN</span>
-  DEVELOPER ...... <span class="warn">TRUST HIM?</span>
-  PET.EXE ........ <span class="warn">ESCAPED</span>
-
-P.S. try the Konami code on this page.</pre>
-      </div>
-      <div class="foot"></div>
-    </section>
-
-    <section class="win w-guest" id="guestbook" data-title="Guestbook">
-      <div class="bar"><span>Sign my Guestbook!</span><div class="ctl"><button type="button" class="min" aria-label="Minimize">_</button><button type="button" class="x" aria-label="Close">x</button></div></div>
-      <div class="body">
-        <p>Leave a message! Press, collabs, bug reports, fan art, or just say hi. This opens your email app with your note ready to send.</p>
-        <form id="guestbook-form">
-          <label>Your name <input name="name" autocomplete="name" placeholder="xX_PixelFan_Xx"></label>
-          <label>Favorite AppSir game
-            <select name="fav"><option value="">Pick one!</option><option>Cursed Game Dev Simulator</option><option>Preparedness Pals: Nuclear Survival</option><option>Climb Knight</option><option>Spooky Pixel Hero</option><option>DERE Vengeance</option><option>Puzzling Peaks EXE</option><option>HopBound</option><option>DERE EVIL EXE</option><option>DERE EXE: Rebirth of Horror</option><option>PHOBOS DERE .GB</option><option>PROTO DERE .NES</option><option>PRIMA DERE ZX</option><option>Spooky Smiley</option></select>
-          </label>
-          <label>Your message <textarea name="message" required placeholder="Cool site!! Level 47 made me rage quit..."></textarea></label>
-          <button class="btn95" type="submit">Sign Guestbook</button>
-          <span class="small">or email <a href="mailto:hello@appsirgames.com">hello@appsirgames.com</a></span>
-        </form>
-      </div>
-      <div class="foot"></div>
-    </section>
-
-    <section class="win w-links" id="links" data-title="Links">
-      <div class="bar"><span>Links</span><div class="ctl"><button type="button" class="min" aria-label="Minimize">_</button><button type="button" class="x" aria-label="Close">x</button></div></div>
-      <div class="body">
-        <h2>AppSir Webring</h2>
-        <p><a class="btn95" href="https://www.appsirgames.com/" target="_blank" rel="noopener">&laquo; Prev</a> <a class="btn95" id="ring-rand" href="https://appsirgames.neocities.org/" target="_blank" rel="noopener">Random</a> <a class="btn95" href="https://appsirgames.neocities.org/" target="_blank" rel="noopener">Next &raquo;</a></p>
-        <h2>Other AppSir sites</h2>
-        <ul>
-          <li><a href="https://www.appsirgames.com/" target="_blank" rel="noopener">Corporate HQ (appsirgames.com)</a></li>
-          <li><a href="https://appsirgames.neocities.org/" target="_blank" rel="noopener">AppSir on Neocities</a></li>
-        </ul>
-        <h2>Cool links</h2>
-        <ul>
-          <li><a href="https://instagram.com/AppSirGames" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://youtube.com/AppSirGames" target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href="https://tiktok.com/@AppSirGames" target="_blank" rel="noopener">TikTok</a></li>
-          <li><a href="https://twitter.com/AppSirGames" target="_blank" rel="noopener">Twitter</a></li>
-          <li><a href="https://facebook.com/AppSirGames" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="mailto:hello@appsirgames.com">hello@appsirgames.com</a></li>
-        </ul>
-      </div>
-      <div class="foot"></div>
-    </section>
-
-    <section class="win w-control" id="control" data-title="Control Panel">
-      <div class="bar"><span>Control Panel</span><div class="ctl"><button type="button" class="min" aria-label="Minimize">_</button><button type="button" class="x" aria-label="Close">x</button></div></div>
-      <div class="body">
-        <label class="check"><input type="checkbox" id="opt-sparkle"> Sparkle cursor</label>
-        <label class="check"><input type="checkbox" id="opt-exe"> EXE mode <span class="small">(not recommended)</span></label>
-        <h2>System</h2>
-        <ul>
-          <li><a href="about.html">About AppSir Games</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-        </ul>
-        <p class="small">No ads. No analytics. No accounts.<br>&copy; 2026 AppSir Games</p>
-      </div>
-      <div class="foot"></div>
-    </section>
-
-    <section class="win w-trash" id="trash" data-title="Recycle Bin">
-      <div class="bar"><span>Recycle Bin</span><div class="ctl"><button type="button" class="min" aria-label="Minimize">_</button><button type="button" class="x" aria-label="Close">x</button></div></div>
-      <div class="tools"><button type="button" class="btn95" id="restore" disabled>Restore</button> <button type="button" class="btn95" id="empty">Empty Recycle Bin</button></div>
-      <div class="body">
-        <table class="files">
-          <thead><tr><th>Name</th><th>Original Location</th><th>Date Deleted</th></tr></thead>
-          <tbody>
-            <tr data-item="micro"><td><button type="button" class="file"><img src="images/os/p-joy.png" alt=""> microgame.exe</button></td><td>appsirgames.neocities.org</td><td>10/28/1999</td></tr>
-          </tbody>
-        </table>
-        <p class="small" id="bin-empty" hidden>The Recycle Bin is empty.</p>
-      </div>
-      <div class="foot" id="bin-count">1 object(s)</div>
-    </section>
-
-    <section class="win w-micro" id="micro" data-title="microgame.exe">
-      <div class="bar"><span>microgame.exe</span><div class="ctl"><button type="button" class="min" aria-label="Minimize">_</button><button type="button" class="x" aria-label="Close">x</button></div></div>
-      <div class="body game"><iframe data-src="microgame.html" title="microgame"></iframe></div>
-      <div class="foot">Click the game first, then use the arrow keys.</div>
-    </section>
-    </div>
-
-    <div class="taskbar">
-      <button class="start" id="start" type="button" aria-expanded="false">AppSir</button>
-      <div class="tasks" id="tasks"></div>
-      <div class="tray"><span id="views">422,021</span><span class="lbl"> visitors</span> <span class="clock" id="clock">12:00</span></div>
-    </div>
-
-    <div class="startmenu" id="startmenu" hidden>
-      <div class="side">AppSir OS</div>
-      <ul>
-        <li><a href="#games" data-open="games">My Games</a></li>
-        <li><a href="#welcome" data-open="welcome">Welcome</a></li>
-        <li><a href="#lore" data-open="lore">readme.txt</a></li>
-        <li><a href="#pet" data-open="pet">pet.exe</a></li>
-        <li><a href="#guestbook" data-open="guestbook">Guestbook</a></li>
-        <li><a href="#links" data-open="links">Links</a></li>
-        <li><a href="#control" data-open="control">Control Panel</a></li>
-        <li class="sep"></li>
-        <li><a href="https://www.appsirgames.com/" target="_blank" rel="noopener">Corporate HQ</a></li>
-        <li><a href="https://appsirgames.neocities.org/" target="_blank" rel="noopener">AppSir on Neocities</a></li>
-        <li class="sep"></li>
-        <li><button type="button" id="shutdown">Shut Down...</button></li>
-      </ul>
-    </div>
-
-    <div class="dialog" id="dialog" hidden>
-      <div class="bar"><span id="dialog-title">Info</span></div>
-      <div class="body"><p id="dialog-msg"></p><button type="button" class="btn95" id="dialog-ok">OK</button></div>
-    </div>
-  </div>
-
-  <pre class="bootlog" id="bootlog" hidden></pre>
-  <div class="off-note" id="off-note" hidden>It's now safe to turn off<br>your computer.<br><br>Press the power button to start again.</div>
+<div class="windows">
+<section class="win open front page w-games" id="games">
+<div class="bar"><span>My Games</span></div>
+<div class="body">
+<div class="items">
+<article class="item">
+<img class="cover" src="images/cursedgamedevsimulator.png" alt="Cursed Game Dev Simulator" width="315" height="250">
+<div class="item-info">
+<h3>Cursed Game Dev Simulator <span class="tag">NEW!</span></h3>
+<div class="meta"><b>2026</b> Dev Tycoon</div>
+<p>Survive the horrors of being an indie game developer. Make games and keep your sanity intact as the world ends.</p>
+<div class="stores"><a href="https://apps.apple.com/us/app/cursed-game-dev-simulator/id6818708707" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download Cursed Game Dev Simulator on the App Store" width="203" height="60"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.cursedgamedevsim" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get Cursed Game Dev Simulator on Google Play" width="201" height="60"></a></div><a class="more" href="cursed-game-dev-simulator.html">More info »</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/preparedness-pals.png" alt="Preparedness Pals: Nuclear Survival" width="315" height="250">
+<div class="item-info">
+<h3>Preparedness Pals: Nuclear Survival <span class="tag">NEW!</span></h3>
+<div class="meta"><b>2026</b> Windows / Mac / Linux</div>
+<p>Join your favorite pals in a cheerful edutainment horror game about a very real nightmare. Let's learn with AIDE!</p>
+<a class="btn95 wide" href="https://appsir.itch.io/preparedness-pals-nuclear-survival" target="_blank" rel="noopener">Get it on itch.io</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/climb-knight.png" alt="Climb Knight" width="315" height="250">
+<div class="item-info">
+<h3>Climb Knight</h3>
+<div class="meta"><b>2024</b> LCD Arcade</div>
+<p>A one-button arcade climber with LCD-style graphics. See how high you can climb on the global leaderboard.</p>
+<div class="stores"><a href="https://apps.apple.com/us/app/climb-knight/id6698880397" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download Climb Knight on the App Store" width="203" height="60"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.climbknight" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get Climb Knight on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="climbknight.html">More info »</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/spooky-pixel-hero.png" alt="Spooky Pixel Hero" width="315" height="250" loading="lazy">
+<div class="item-info">
+<h3>Spooky Pixel Hero</h3>
+<div class="meta"><b>2024</b> Horror Platformer</div>
+<p>A secret organization hires you to fix a lost platformer from 1976. It seems too advanced for its time.</p>
+<div class="stores"><a href="https://apps.apple.com/us/app/spooky-pixel-hero/id6504471206" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download Spooky Pixel Hero on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.spookypixelhero" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get Spooky Pixel Hero on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="spooky-pixel-hero.html">More info »</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/dere-vengeance.png" alt="DERE Vengeance" width="315" height="250" loading="lazy">
+<div class="item-info">
+<h3>DERE Vengeance</h3>
+<div class="meta"><b>2023</b> Precision Platformer</div>
+<p>The third DERE game. A hard platformer where the game talks to you.</p>
+<div class="stores"><a href="https://apps.apple.com/app/dere-vengeance/id6447456585" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download DERE Vengeance on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.derevengeancegp" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get DERE Vengeance on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="https://www.appsirgames.com/p/dere-vengeance.html" target="_blank" rel="noopener">Official page »</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/puzzling-peaks-exe.png" alt="Puzzling Peaks EXE" width="315" height="250" loading="lazy">
+<div class="item-info">
+<h3>Puzzling Peaks EXE</h3>
+<div class="meta"><b>2020</b> Physics Puzzler</div>
+<p>Knightly can't move on his own, so you rotate platforms to launch him. Over 100 levels.</p>
+<div class="stores"><a href="https://apps.apple.com/us/app/puzzling-peaks-exe/id1536616702" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download Puzzling Peaks EXE on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.puzzlingpeaksgame" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get Puzzling Peaks EXE on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="https://www.appsirgames.com/p/puzzling-peaks-exe.html" target="_blank" rel="noopener">Official page »</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/hopbound.png" alt="HopBound" width="315" height="250" loading="lazy">
+<div class="item-info">
+<h3>HopBound</h3>
+<div class="meta"><b>2020</b> Endless Runner</div>
+<p>A psychological horror platformer and endless runner, set two years after DERE EVIL EXE.</p>
+<div class="stores"><a href="https://apps.apple.com/us/app/hopbound/id1499147637?ls=1" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download HopBound on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.hopboundgp" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get HopBound on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="https://www.appsirgames.com/p/hopbound.html" target="_blank" rel="noopener">Official page »</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/dere-evil-exe.png" alt="DERE EVIL EXE" width="315" height="250" loading="lazy">
+<div class="item-info">
+<h3>DERE EVIL EXE</h3>
+<div class="meta"><b>2018</b> Meta Horror</div>
+<p>Save the princess. Don't trust the developer. A retro platformer that turns into a meta-horror game.</p>
+<div class="stores"><a href="https://itunes.apple.com/us/app/dere-evil-exe/id1382655034" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download DERE EVIL EXE on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.dereevilexegp" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get DERE EVIL EXE on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="https://www.appsirgames.com/p/dere-evil-exe.html" target="_blank" rel="noopener">Official page »</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/dere-exe-rebirth-of-horror.png" alt="DERE EXE: Rebirth of Horror" width="315" height="250" loading="lazy">
+<div class="item-info">
+<h3>DERE EXE: Rebirth of Horror</h3>
+<div class="meta"><b>2017</b> Retro Horror</div>
+<p>The first DERE game and the prequel to DERE EVIL EXE. A puzzle platformer with a horror story inside it.</p>
+<div class="stores"><a href="https://apps.apple.com/us/app/dere-exe-rebirth-of-horror/id1328134675" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download DERE EXE: Rebirth of Horror on the App Store" width="203" height="60" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.appsir.dereexerebirthofhorror" target="_blank" rel="noopener"><img src="images/googleplay.png" alt="Get DERE EXE: Rebirth of Horror on Google Play" width="201" height="60" loading="lazy"></a></div><a class="more" href="https://www.appsirgames.com/p/dere-exe-rebirth-of-horror.html" target="_blank" rel="noopener">Official page »</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/phobos-dere-gb.png" alt="PHOBOS DERE .GB" width="315" height="250" loading="lazy">
+<div class="item-info">
+<h3>PHOBOS DERE .GB</h3>
+<div class="meta"><b>Homebrew</b> Game Boy</div>
+<p>A Game Boy cartridge haunted by a malignant force. A guilt-ridden scientist relives the nightmares of his past.</p>
+<a class="btn95 wide" href="https://appsir.itch.io/phobos-dere-gb" target="_blank" rel="noopener">Get it on itch.io</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/proto-dere-nes.png" alt="PROTO DERE .NES" width="315" height="250" loading="lazy">
+<div class="item-info">
+<h3>PROTO DERE .NES</h3>
+<div class="meta"><b>Homebrew</b> NES</div>
+<p>A lost NES prototype of DERE EVIL EXE, dumped from a damaged cartridge. Filled with glitches.</p>
+<a class="btn95 wide" href="https://appsir.itch.io/proto-dere-nes" target="_blank" rel="noopener">Get it on itch.io</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/prima-dere-zx.png" alt="PRIMA DERE ZX" width="315" height="250" loading="lazy">
+<div class="item-info">
+<h3>PRIMA DERE ZX</h3>
+<div class="meta"><b>Homebrew</b> ZX Spectrum</div>
+<p>1982. The Institute begins its experiments on an 8-bit platformer. Find the lost cassette tapes to win.</p>
+<a class="btn95 wide" href="https://appsir.itch.io/prima-dere-zx" target="_blank" rel="noopener">Get it on itch.io</a>
+</div>
+</article>
+<article class="item">
+<img class="cover" src="images/spooky-smiley.png" alt="Spooky Smiley" width="315" height="250" loading="lazy">
+<div class="item-info">
+<h3>Spooky Smiley</h3>
+<div class="meta"><b>Homebrew</b> Atari 2600</div>
+<p>An unlabeled Atari 2600 cartridge. Go for the high score. Something is following you.</p>
+<a class="btn95 wide" href="https://appsir.itch.io/spooky-smiley" target="_blank" rel="noopener">Get it on itch.io</a>
+</div>
+</article>
+</div>
+</div>
+</section>
 </div>
 
-<script src="assets/os.js"></script>
+<div class="taskbar">
+<button class="start" id="start" type="button" aria-expanded="false" aria-controls="startmenu">AppSir</button>
+<div class="tasks"><span class="task front">My Games</span></div>
+<div class="tray"><span class="clock" id="clock"></span></div>
+</div>
+
+<div class="startmenu" id="startmenu" hidden>
+<div class="side">AppSir OS</div>
+<ul>
+<li><a href="index.html">My Games</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="guestbook.html">Guestbook</a></li>
+<li><a href="links.html">Links</a></li>
+<li class="sep"></li>
+<li><a href="https://www.appsirgames.com/">Corporate HQ</a></li>
+<li><a href="https://appsirgames.neocities.org/">AppSir on Neocities</a></li>
+<li class="sep"></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li class="sep"></li>
+<li><button type="button" id="shutdown">Shut Down...</button></li>
+</ul>
+</div>
+</div>
+
+<pre class="bootlog" id="bootlog" hidden></pre>
+<div class="off-note" id="off-note" hidden>It's now safe to turn off<br>your computer.<br><br>Press the power button to start again.</div>
+</div>
+
+<script src="assets/screen.js"></script>
+
 </body>
 </html>
