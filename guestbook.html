@@ -5,32 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guestbook ~ AppSir Games</title>
 <meta name="description" content="Sign the AppSir Games guestbook.">
-<meta name="theme-color" content="#10131c">
+<meta name="theme-color" content="#070b24">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Guestbook ~ AppSir Games">
 <meta property="og:description" content="Sign the AppSir Games guestbook.">
 <meta property="og:image" content="https://appsir.github.io/images/spookypixelherohd.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/os.css">
-<link rel="stylesheet" href="assets/screen.css">
+<link rel="stylesheet" href="assets/disc.css">
 </head>
 <body>
 
-<div class="monitor" id="monitor">
-<img class="frame" id="frame" src="images/os/monitor.png" alt="" width="759" height="591">
-<button class="power" id="power" type="button" aria-label="Power button"></button>
+<div class="monitor">
+  <img class="frame" id="frame" src="images/os/monitor.png" alt="" width="759" height="591">
+  <button class="power" id="power" type="button" aria-label="Power button"></button>
 
-<div class="screen" id="screen">
-<h1 class="sr-only">Guestbook ~ AppSir Games</h1>
+  <div class="screen" id="screen">
+    <div class="title">
+      <a href="index.html"><h1>AppSir Software Collection</h1></a>
+      <p>Guestbook</p>
+    </div>
 
-<div class="windows">
-<section class="win open front page w-guest" id="page">
-<div class="bar"><span>Guestbook</span><div class="ctl"><a href="index.html" aria-label="Close">x</a></div></div>
-<div class="body doc">
+    <div class="view">
+      <div class="panel doc" aria-label="Guestbook">
 <p>Leave a message! Press, collabs, bug reports, fan art, or just say hi. This opens your email app with your note ready to send.</p>
 <form id="guestbook-form">
 <label>Your name <input name="name" autocomplete="name" placeholder="xX_PixelFan_Xx"></label>
@@ -38,43 +35,27 @@
 <select name="fav"><option value="">Pick one!</option><option>Cursed Game Dev Simulator</option><option>Preparedness Pals: Nuclear Survival</option><option>Climb Knight</option><option>Spooky Pixel Hero</option><option>DERE Vengeance</option><option>Puzzling Peaks EXE</option><option>HopBound</option><option>DERE EVIL EXE</option><option>DERE EXE: Rebirth of Horror</option><option>PHOBOS DERE .GB</option><option>PROTO DERE .NES</option><option>PRIMA DERE ZX</option><option>Spooky Smiley</option></select>
 </label>
 <label>Your message <textarea name="message" required="" placeholder="Cool site!! Level 47 made me rage quit..."></textarea></label>
-<button class="btn95" type="submit">Sign Guestbook</button>
+<button class="chunky sm" type="submit">Sign Guestbook</button>
 <span class="small">or email <a href="mailto:hello@appsirgames.com">hello@appsirgames.com</a></span>
 </form>
-</div>
-</section>
+      </div>
+    </div>
+
+    <div class="bar" id="bar">
+      <a class="chunky" href="index.html">&lt; Main Menu</a>
+      <a class="chunky" href="about.html">About</a>
+      <a class="chunky" href="guestbook.html">Guestbook</a>
+      <a class="chunky" href="links.html">Links</a>
+      <button class="chunky exit" type="button" id="exit">Exit</button>
+    </div>
+  </div>
+
+  <pre class="bootlog" id="bootlog" hidden></pre>
+  <div class="offnote" id="offnote" hidden>It's now safe to turn off<br>your computer.<br><br>Press the power button to start again.</div>
 </div>
 
-<div class="taskbar">
-<button class="start" id="start" type="button" aria-expanded="false" aria-controls="startmenu">AppSir</button>
-<div class="tasks"><span class="task front">Guestbook</span></div>
-<div class="tray"><span class="clock" id="clock"></span></div>
-</div>
+<p class="links"><a href="https://www.appsirgames.com/">Corporate HQ</a> <a href="https://appsirgames.neocities.org/">AppSir on Neocities</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a></p>
 
-<div class="startmenu" id="startmenu" hidden>
-<div class="side">AppSir OS</div>
-<ul>
-<li><a href="index.html">My Games</a></li>
-<li><a href="about.html">About</a></li>
-<li><a href="guestbook.html">Guestbook</a></li>
-<li><a href="links.html">Links</a></li>
-<li class="sep"></li>
-<li><a href="https://www.appsirgames.com/">Corporate HQ</a></li>
-<li><a href="https://appsirgames.neocities.org/">AppSir on Neocities</a></li>
-<li class="sep"></li>
-<li><a href="contact.html">Contact</a></li>
-<li><a href="privacy.html">Privacy Policy</a></li>
-<li class="sep"></li>
-<li><button type="button" id="shutdown">Shut Down...</button></li>
-</ul>
-</div>
-</div>
-
-<pre class="bootlog" id="bootlog" hidden></pre>
-<div class="off-note" id="off-note" hidden>It's now safe to turn off<br>your computer.<br><br>Press the power button to start again.</div>
-</div>
-
-<script src="assets/screen.js"></script>
-
+<script src="assets/disc.js"></script>
 </body>
 </html>

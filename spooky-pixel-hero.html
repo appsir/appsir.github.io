@@ -5,35 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spooky Pixel Hero ~ AppSir Games</title>
 <meta name="description" content="Spooky Pixel Hero is a retro horror platformer. Repair a lost game from 1976 across 120 levels on iPhone, iPad, Android and Steam.">
-<meta name="theme-color" content="#10131c">
+<meta name="theme-color" content="#070b24">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Spooky Pixel Hero ~ AppSir Games">
 <meta property="og:description" content="Spooky Pixel Hero is a retro horror platformer. Repair a lost game from 1976 across 120 levels on iPhone, iPad, Android and Steam.">
 <meta property="og:image" content="https://appsir.github.io/images/spookypixelherohd.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/os.css">
-<link rel="stylesheet" href="assets/screen.css">
+<link rel="stylesheet" href="assets/disc.css">
 </head>
 <body>
 
-<div class="monitor" id="monitor">
-<img class="frame" id="frame" src="images/os/monitor.png" alt="" width="759" height="591">
-<button class="power" id="power" type="button" aria-label="Power button"></button>
+<div class="monitor">
+  <img class="frame" id="frame" src="images/os/monitor.png" alt="" width="759" height="591">
+  <button class="power" id="power" type="button" aria-label="Power button"></button>
 
-<div class="screen" id="screen">
-<h1 class="sr-only">Spooky Pixel Hero ~ AppSir Games</h1>
+  <div class="screen" id="screen">
+    <div class="title">
+      <a href="index.html"><h1>AppSir Software Collection</h1></a>
+      <p>Spooky Pixel Hero</p>
+    </div>
 
-<div class="windows">
-<section class="win open front page " id="page">
-<div class="bar"><span>Spooky Pixel Hero</span><div class="ctl"><a href="index.html" aria-label="Close">x</a></div></div>
-<div class="body doc">
+    <div class="view">
+      <div class="panel doc" aria-label="Spooky Pixel Hero">
 <div class="hero"><img src="images/spookypixelherohd.png" alt="Spooky Pixel Hero key art" width="1920" height="1080"></div>
 <ul class="chips"><li>Horror Platformer</li><li>120 levels</li><li>1-bit + 8-bit</li><li>iOS + Android + Steam</li></ul>
-<h2 class="title">Spooky Pixel Hero</h2>
+<h2 class="title-h">Spooky Pixel Hero</h2>
 <p>A secret organization hires you to repair a lost platformer from 1976. It seems way too advanced for its time. Is it really just a game?</p>
 <div class="stores lg">
 <a href="https://apps.apple.com/us/app/spooky-pixel-hero/id6504471206" target="_blank" rel="noopener"><img src="images/appstore.png" alt="Download Spooky Pixel Hero on the App Store" width="203" height="60" loading="lazy"></a>
@@ -66,40 +63,24 @@
 <button type="button" aria-label="View screenshot 8"><img src="spooky-pixel-hero/screenshot9.png" alt="Spooky Pixel Hero screenshot 8" loading="lazy" style="--ar:1242/2208"></button>
 <button type="button" aria-label="View screenshot 9"><img src="spooky-pixel-hero/screenshot7.png" alt="Spooky Pixel Hero screenshot 9" loading="lazy" style="--ar:1242/2208"></button>
 </div>
-</div>
-</section>
+      </div>
+    </div>
+
+    <div class="bar" id="bar">
+      <a class="chunky" href="index.html">&lt; Main Menu</a>
+      <a class="chunky" href="about.html">About</a>
+      <a class="chunky" href="guestbook.html">Guestbook</a>
+      <a class="chunky" href="links.html">Links</a>
+      <button class="chunky exit" type="button" id="exit">Exit</button>
+    </div>
+  </div>
+
+  <pre class="bootlog" id="bootlog" hidden></pre>
+  <div class="offnote" id="offnote" hidden>It's now safe to turn off<br>your computer.<br><br>Press the power button to start again.</div>
 </div>
 
-<div class="taskbar">
-<button class="start" id="start" type="button" aria-expanded="false" aria-controls="startmenu">AppSir</button>
-<div class="tasks"><span class="task front">Spooky Pixel Hero</span></div>
-<div class="tray"><span class="clock" id="clock"></span></div>
-</div>
+<p class="links"><a href="https://www.appsirgames.com/">Corporate HQ</a> <a href="https://appsirgames.neocities.org/">AppSir on Neocities</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a></p>
 
-<div class="startmenu" id="startmenu" hidden>
-<div class="side">AppSir OS</div>
-<ul>
-<li><a href="index.html">My Games</a></li>
-<li><a href="about.html">About</a></li>
-<li><a href="guestbook.html">Guestbook</a></li>
-<li><a href="links.html">Links</a></li>
-<li class="sep"></li>
-<li><a href="https://www.appsirgames.com/">Corporate HQ</a></li>
-<li><a href="https://appsirgames.neocities.org/">AppSir on Neocities</a></li>
-<li class="sep"></li>
-<li><a href="contact.html">Contact</a></li>
-<li><a href="privacy.html">Privacy Policy</a></li>
-<li class="sep"></li>
-<li><button type="button" id="shutdown">Shut Down...</button></li>
-</ul>
-</div>
-</div>
-
-<pre class="bootlog" id="bootlog" hidden></pre>
-<div class="off-note" id="off-note" hidden>It's now safe to turn off<br>your computer.<br><br>Press the power button to start again.</div>
-</div>
-
-<script src="assets/screen.js"></script>
-
+<script src="assets/disc.js"></script>
 </body>
 </html>
