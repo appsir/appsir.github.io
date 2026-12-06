@@ -17,6 +17,7 @@ img { max-width: 100%; }
 .menu { display: none; }
 
 main { min-width: 0; padding: 26px 34px 40px; background: #fff; }
+h1.wordmark { margin: 4px 0 10px; font: 300 24px/1.2 Montserrat, "Helvetica Neue", Arial, sans-serif; letter-spacing: .38em; text-transform: uppercase; color: #1c2430; }
 h1 { margin: 0 0 4px; font-size: 30px; font-weight: 500; line-height: 1.2; }
 h2 { margin: 46px 0 14px; padding-bottom: 6px; border-bottom: 1px solid #e2e2e2; font-size: 22px; font-weight: 500; line-height: 1.25; }
 h2.lead { margin-top: 18px; padding: 0; border: 0; font-size: 19px; }
@@ -77,6 +78,7 @@ form .btn { justify-self: start; }
   .side.open #navlists { display: block; }
   .side ul.games { columns: 2; }
   main { padding: 20px 16px 40px; }
+  h1.wordmark { font-size: 20px; letter-spacing: .3em; }
   .hero { margin: -20px -16px 18px; }
   .pair { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .imgs.shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
