@@ -30,4 +30,38 @@
     var sites = ["https://www.appsirgames.com/", "https://appsirgames.neocities.org/"];
     rnd.href = sites[Math.floor(Math.random() * sites.length)];
   });
+  /* homepage boot: once per visit, desktop only */
+  var boot = $("#boot");
+  if (boot) {
+    var seen = false;
+    try { seen = sessionStorage.getItem("appsir-booted") === "1"; } catch (e) {}
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!seen && !calm && window.innerWidth > 760) {
+      try { sessionStorage.setItem("appsir-booted", "1"); } catch (e) {}
+      var frame = $("#boot-frame"), log = $("#boot-log"), timers = [], done = false;
+      var lines = ["AppSir BIOS v1.09", "Copyright (C) AppSir, Inc.", "", "CPU: AppSir 486DX2-66", "Memory Test: 16384K OK", "",
+        "Detecting drives...", "  Primary Master: APPSIR HDD 540MB", "  Secondary Master: CD-ROM", "",
+        "Loading AppSirOS...", "  HIMEM.SYS .......... OK", "  MOUSE.COM .......... OK", "  PET.EXE ............ OK", "  AIDE.EXE ........... OK", "", "Starting AppSirOS..."];
+      for (var k = 0; k < 7; k++) { var pre = new Image(); pre.src = "images/monitor/on" + k + ".png"; }
+      var end = function () {
+        if (done) return; done = true;
+        timers.forEach(clearTimeout);
+        boot.classList.remove("on");
+        document.removeEventListener("keydown", end);
+        boot.removeEventListener("click", end);
+      };
+      boot.classList.add("on");
+      document.addEventListener("keydown", end);
+      boot.addEventListener("click", end);
+      var t = 0;
+      for (var f = 0; f < 7; f++) (function (n) {
+        timers.push(setTimeout(function () { frame.src = "images/monitor/on" + n + ".png"; }, t)); t += 110;
+      })(f);
+      timers.push(setTimeout(function () { log.classList.add("on"); }, t));
+      lines.forEach(function (line, i) {
+        timers.push(setTimeout(function () { log.textContent += (i ? "\n" : "") + line; }, t + 60 + i * 70));
+      });
+      timers.push(setTimeout(end, t + 60 + lines.length * 70 + 600));
+    }
+  }
 })();
