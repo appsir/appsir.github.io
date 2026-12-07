@@ -73,7 +73,8 @@
     });
   }
   function show(w) {
-    var was = w.classList.contains("hidden");
+    var was = w.classList.contains("hidden"), tb = tabFor(w);
+    if (tb) tb.hidden = false;
     w.classList.remove("hidden");
     if (was) pop(w);
     front(w);
@@ -105,6 +106,7 @@
         var a = b.getAttribute("aria-label");
         if (a === "Maximize" || a === "Restore") { toggleMax(w); return; }
         if (home) { shrink(w, function () { location.href = home; }); return; }
+        if (a === "Close") { var tb = tabFor(w); if (tb) tb.hidden = true; }
         hide(w);
       });
     });
@@ -115,7 +117,7 @@
       floatAll();
       front(w);
       var a = area.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
-      var l0 = parseFloat(w.style.left) || 0, t0 = parseFloat(w.style.top) || 0;
+      var l0 = w.style.left ? parseFloat(w.style.left) : w.offsetLeft, t0 = w.style.top ? parseFloat(w.style.top) : w.offsetTop;
       bar.setPointerCapture(e.pointerId);
       w.classList.add("dragging");
       function move(ev) {
@@ -147,10 +149,11 @@
     });
   });
   /* desktop icons that open a window on this page */
-  $$(".dicons [data-win]").forEach(function (a) {
+  /* links that open a window when it lives on this page, and the page otherwise */
+  $$("a[data-win]").forEach(function (a) {
     var w = document.getElementById(a.getAttribute("data-win"));
-    if (!w) return;
-    a.addEventListener("click", function (e) { e.preventDefault(); show(w); });
+    if (!w || !w.classList.contains("win")) return;
+    a.addEventListener("click", function (e) { e.preventDefault(); closeMenu(); show(w); });
   });
   $$(".dicons a").forEach(function (a) {
     a.addEventListener("click", function () {
