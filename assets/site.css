@@ -230,3 +230,54 @@ img { max-width: 100%; }
 .doc label, .doc input, .doc select, .doc textarea, .doc button { font-family: Tahoma, Verdana, sans-serif; font-size: 13px; }
 .doc select { height: auto; min-height: 26px; padding: 3px 24px 3px 6px; }
 .doc input { height: auto; min-height: 26px; }
+
+/* fixes: desktop row, icons, draggable windows, game thumbnails */
+.deskrow { position: relative; flex: 1; min-height: 0; display: flex; }
+.dnav { flex: none; position: relative; z-index: 3; }
+.dicons { position: static; height: 100%; padding: 6px 4px; width: auto; }
+.area { padding: 10px; flex: 1; }
+.area.free > .win { position: absolute; margin: 0; flex: none; }
+.area.free > .col { display: contents; }
+.area.free > .win.max, .area > .win.max.float { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; }
+.area.max.free > .win { border-radius: 8px 8px 0 0; }
+.win .title-bar { cursor: default; touch-action: none; user-select: none; }
+.win.dragging { opacity: .96; }
+.win.dragging .title-bar { cursor: move; }
+.area.free .col > .win { position: absolute; }
+.carts { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 16px 8px; }
+.cart { gap: 3px; padding: 6px 4px; }
+.cart .thumb { display: flex; align-items: center; justify-content: center; width: 124px; height: 104px; padding: 4px; margin-bottom: 4px; background: #fff; border: 1px solid #c5c2b2; box-shadow: 1px 1px 0 #ece9d8, 2px 2px 3px rgba(0, 0, 0, .12); }
+.cart .thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; image-rendering: auto; }
+.cart:hover .thumb, .cart:focus .thumb { border-color: #316ac5; box-shadow: 0 0 0 2px #316ac5; }
+.cart b { font-size: 11px; font-weight: normal; }
+.cart small { color: #666; font-size: 10px; }
+.gcover { display: block; width: 220px; height: auto; flex: none; padding: 4px; background: #fff; border: 1px solid #c5c2b2; box-shadow: 2px 2px 4px rgba(0, 0, 0, .15); }
+@media (max-width: 760px) {
+  .deskrow { display: block; }
+  .dicons { height: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 6px 0; }
+  .carts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cart .thumb { width: 100%; max-width: 150px; height: auto; aspect-ratio: 315 / 250; }
+  .gcover { width: 200px; }
+}
+.win-games > .window-body { container-type: inline-size; }
+@container (max-width: 620px) { .win-games .pane { display: none; } }
+.carts { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.cart .thumb { width: 112px; height: 92px; }
+.col { width: 236px; }
+@media (max-width: 760px) { .col { width: auto; } }
+.dicons img { width: 64px; height: 64px; margin-bottom: 2px; }
+.dicons a { width: 84px; }
+.bin { list-style: none; margin: 0; padding: 12px; display: flex; gap: 12px; }
+.bin a { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 90px; padding: 4px; color: #000 !important; text-decoration: none; text-align: center; }
+.bin a:hover, .bin a:focus { background: #e0e8f9; outline: 1px dotted #316ac5; }
+.area > .bin-win { position: absolute; left: 30%; top: 22%; width: 300px; height: 220px; z-index: 20; }
+.startbtn img { width: 22px; height: 22px; }
+@media (max-width: 760px) {
+  body.xp { padding-bottom: 30px; }
+  .taskbar { order: 0; position: fixed; left: 0; right: 0; bottom: 0; }
+  .startmenu { position: fixed; top: auto; bottom: 30px; width: 100%; max-height: calc(100vh - 40px); overflow: auto; border-radius: 7px 7px 0 0; }
+  .dicons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dicons a { width: auto; }
+  .dicons img { width: 64px; height: 64px; }
+  .area > .bin-win { position: static; width: auto; height: auto; }
+}
