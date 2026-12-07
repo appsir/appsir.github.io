@@ -155,12 +155,19 @@
     });
   });
   /* desktop icons that open a window on this page */
+  /* OK buttons and the like that just close their window */
+  $$("[data-close]").forEach(function (b) {
+    var w = b.closest(".win");
+    if (w) b.addEventListener("click", function () { var tb = tabFor(w); if (tb) tb.hidden = true; hide(w); });
+  });
   /* links that open a window when it lives on this page, and the page otherwise */
   $$("a[data-win]").forEach(function (a) {
     var w = document.getElementById(a.getAttribute("data-win"));
     if (!w || !w.classList.contains("win")) return;
     a.addEventListener("click", function (e) {
       e.preventDefault(); closeMenu(); show(w);
+      var tab = document.getElementById((a.getAttribute("data-tab") || "") + "-tab");
+      if (tab) tab.click();
       var to = document.getElementById(a.getAttribute("data-to") || "");
       if (to) { var box = to.closest(".notepad"); if (box) box.scrollTop += to.getBoundingClientRect().top - box.getBoundingClientRect().top - 6; }
     });

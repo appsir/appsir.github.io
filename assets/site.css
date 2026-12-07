@@ -407,3 +407,15 @@ body.xp { background: #000; }
   .area.free > .win, .area.free .col > .win { position: static !important; left: auto !important; top: auto !important; width: auto !important; height: auto !important; }
   .area.free > .col { display: block; }
 }
+/* About dialog on the desktop */
+.col .about-desk { width: auto; min-height: 0; height: auto; max-height: none; flex: 1.7; }
+.about-desk > .window-body { padding: 6px 8px 8px; }
+.about-desk .who { gap: 10px; margin: 2px 0 10px; }
+.about-desk .who img { width: 48px; height: 48px; }
+.about-desk .who b { font-size: 16px; }
+.about-desk [role="tab"] { padding-left: 6px; padding-right: 6px; }
+.about-desk td { padding-right: 8px; }
+.about fieldset { min-width: 0; }
+.about td { overflow-wrap: anywhere; }
+button.btnlink { min-width: 0; min-height: 0; font: 12px Tahoma, Verdana, sans-serif; color: #000; cursor: pointer; padding: 2px 14px; }
+.about-desk .btns .btnlink { min-width: 64px; justify-content: center; }
