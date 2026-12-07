@@ -29,6 +29,27 @@
   var area = $(".area"), z = 10;
   var wins = area ? $$(".win", area) : [];
   var small = function () { return window.matchMedia("(max-width: 760px)").matches; };
+  var calm = function () { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  /* shrink a window into its taskbar button (or just fade), then run done */
+  function shrink(w, done) {
+    var t = tabFor(w);
+    if (calm() || !w.animate || small()) { done(); return; }
+    var r = w.getBoundingClientRect(), to = t && t.offsetParent ? t.getBoundingClientRect() : null;
+    var dx = to ? (to.left + to.width / 2) - (r.left + r.width / 2) : 0;
+    var dy = to ? (to.top + to.height / 2) - (r.top + r.height / 2) : 30;
+    var sc = to ? Math.max(.06, to.width / r.width) : .9;
+    var a = w.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(" + sc + ")", opacity: 0 }],
+      { duration: to ? 230 : 140, easing: "cubic-bezier(.5,0,.9,.5)" });
+    a.onfinish = done;
+  }
+  function pop(w) {
+    w.classList.remove("opening"); void w.offsetWidth; w.classList.add("opening");
+    setTimeout(function () { w.classList.remove("opening"); }, 250);
+  }
+  function hide(w) {
+    var t = tabFor(w); if (t) t.classList.remove("on");
+    shrink(w, function () { w.classList.add("hidden"); });
+  }
   function tabFor(w) { return $('.tasks [data-win="' + w.id + '"]'); }
   function front(w) {
     wins.forEach(function (o) {
@@ -52,7 +73,9 @@
     });
   }
   function show(w) {
+    var was = w.classList.contains("hidden");
     w.classList.remove("hidden");
+    if (was) pop(w);
     front(w);
     if (small()) w.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -81,9 +104,8 @@
       b.addEventListener("click", function () {
         var a = b.getAttribute("aria-label");
         if (a === "Maximize" || a === "Restore") { toggleMax(w); return; }
-        if (home) { location.href = home; return; }
-        w.classList.add("hidden");
-        var t = tabFor(w); if (t) t.classList.remove("on");
+        if (home) { shrink(w, function () { location.href = home; }); return; }
+        hide(w);
       });
     });
     var bar = $(".title-bar", w);
@@ -120,7 +142,7 @@
       var w = document.getElementById(t.getAttribute("data-win"));
       if (!w) return;
       if (!w.classList.contains("hidden") && t.classList.contains("on")) {
-        w.classList.add("hidden"); t.classList.remove("on");
+        hide(w);
       } else show(w);
     });
   });
@@ -130,6 +152,60 @@
     if (!w) return;
     a.addEventListener("click", function (e) { e.preventDefault(); show(w); });
   });
+  $$(".dicons a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      a.classList.remove("pop"); void a.offsetWidth; a.classList.add("pop");
+      setTimeout(function () { a.classList.remove("pop"); }, 140);
+    });
+  });
+
+  /* drag a selection box on the empty desktop, like the real thing */
+  var row = $(".deskrow"), icons = $$(".dicons a");
+  if (row && icons.length) {
+    var empty = function (el) { return el === row || el === area || el.classList.contains("dnav") || el.classList.contains("dicons") || el.tagName === "LI" && el.parentNode.classList.contains("dicons"); };
+    row.addEventListener("pointerdown", function (e) {
+      if (small() || e.button !== 0 || !empty(e.target)) return;
+      icons.forEach(function (i) { i.classList.remove("sel"); });
+      var box = row.getBoundingClientRect(), sx = e.clientX - box.left, sy = e.clientY - box.top;
+      var las = document.createElement("div"); las.className = "lasso"; row.appendChild(las);
+      row.setPointerCapture(e.pointerId);
+      function move(ev) {
+        var x = Math.max(0, Math.min(box.width, ev.clientX - box.left)), y = Math.max(0, Math.min(box.height, ev.clientY - box.top));
+        var l = Math.min(sx, x), t = Math.min(sy, y), wd = Math.abs(x - sx), ht = Math.abs(y - sy);
+        las.style.left = l + "px"; las.style.top = t + "px"; las.style.width = wd + "px"; las.style.height = ht + "px";
+        icons.forEach(function (i) {
+          var r = i.getBoundingClientRect(), il = r.left - box.left, it = r.top - box.top;
+          i.classList.toggle("sel", il < l + wd && il + r.width > l && it < t + ht && it + r.height > t);
+        });
+      }
+      function up() {
+        las.parentNode && las.parentNode.removeChild(las);
+        row.removeEventListener("pointermove", move); row.removeEventListener("pointerup", up); row.removeEventListener("pointercancel", up);
+      }
+      row.addEventListener("pointermove", move); row.addEventListener("pointerup", up); row.addEventListener("pointercancel", up);
+      e.preventDefault();
+    });
+  }
+
+  /* balloon tip from the tray, once per visit */
+  var bal = $("#balloon");
+  function balloon() {
+    if (!bal) return;
+    try { if (sessionStorage.getItem("appsir-balloon") === "1") return; sessionStorage.setItem("appsir-balloon", "1"); } catch (e) {}
+    var gone = false;
+    function bye() {
+      if (gone) return; gone = true;
+      bal.classList.add("bye");
+      setTimeout(function () { bal.hidden = true; }, 220);
+    }
+    setTimeout(function () { bal.hidden = false; setTimeout(bye, 9000); }, 900);
+    $(".bx", bal).addEventListener("click", bye);
+    var hi = $("[data-win]", bal);
+    hi.addEventListener("click", function (e) {
+      e.preventDefault(); bye();
+      var w = document.getElementById("w-pet"); if (w) show(w);
+    });
+  }
 
   /* tabs (About window) */
   $$('[role="tablist"]').forEach(function (list) {
@@ -181,9 +257,22 @@
   /* turn off computer */
   var off = $("#off"), offBtn = $("#turnoff");
   if (off && offBtn) {
-    offBtn.addEventListener("click", function () { closeMenu(); off.hidden = false; off.focus(); });
-    off.addEventListener("click", function () { off.hidden = true; });
-    off.addEventListener("keydown", function () { off.hidden = true; });
+    var scr = $("#screen");
+    offBtn.addEventListener("click", function () {
+      closeMenu();
+      if (calm() || small()) { off.hidden = false; off.focus(); return; }
+      scr.classList.add("poweroff");
+      setTimeout(function () { off.hidden = false; off.focus(); scr.classList.remove("poweroff"); }, 440);
+    });
+    var on = function () {
+      if (off.hidden) return;
+      off.hidden = true;
+      if (calm() || small()) return;
+      scr.classList.add("poweron");
+      setTimeout(function () { scr.classList.remove("poweron"); }, 400);
+    };
+    off.addEventListener("click", on);
+    off.addEventListener("keydown", on);
   }
 
   /* forms open the visitor's email app */
@@ -212,12 +301,16 @@
   });
 
   /* homepage boot: once per visit, on bigger screens */
-  var boot = $("#boot");
+  var boot = $("#boot"), desk = $(".desk");
+  function wake() {
+    if (desk && !calm()) { desk.classList.add("waking"); setTimeout(function () { desk.classList.remove("waking"); }, 900); }
+    balloon();
+  }
+  if (!boot) balloon();
   if (boot) {
     var seen = false;
     try { seen = sessionStorage.getItem("appsir-booted") === "1"; } catch (e) {}
-    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!seen && !calm && window.innerWidth > 760) {
+    if (!seen && !calm() && window.innerWidth > 760) {
       try { sessionStorage.setItem("appsir-booted", "1"); } catch (e) {}
       var frame = $("#boot-frame"), log = $("#boot-log"), timers = [], done = false;
       var lines = ["AppSir BIOS v1.09", "Copyright (C) AppSir, Inc.", "", "CPU: AppSir 486DX2-66", "Memory Test: 16384K OK", "",
@@ -230,6 +323,7 @@
         boot.classList.remove("on");
         document.removeEventListener("keydown", end);
         boot.removeEventListener("click", end);
+        wake();
       };
       boot.classList.add("on");
       document.addEventListener("keydown", end);
@@ -243,6 +337,6 @@
         timers.push(setTimeout(function () { log.textContent += (i ? "\n" : "") + line; }, t + 60 + i * 70));
       });
       timers.push(setTimeout(end, t + 60 + lines.length * 70 + 600));
-    }
+    } else balloon();
   }
 })();
