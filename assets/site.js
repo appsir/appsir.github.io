@@ -28,10 +28,10 @@
   /* windows: focus, drag, minimize, maximize, close */
   var area = $(".area"), z = 10;
   var wins = area ? $$(".win", area) : [];
-  var small = function () { return window.matchMedia("(max-width: 760px)").matches; };
+  var small = function () { return window.matchMedia("(max-width: 760px), (max-height: 480px), (max-width: 1100px) and (orientation: portrait)").matches; };
   var calm = function () { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
   /* shrink a window into its taskbar button (or just fade), then run done */
-  function shrink(w, done) {
+  function shrink(w, done, keep) {
     var t = tabFor(w);
     if (calm() || !w.animate || small()) { done(); return; }
     var r = w.getBoundingClientRect(), to = t && t.offsetParent ? t.getBoundingClientRect() : null;
@@ -39,8 +39,9 @@
     var dy = to ? (to.top + to.height / 2) - (r.top + r.height / 2) : 30;
     var sc = to ? Math.max(.06, to.width / r.width) : .9;
     var a = w.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(" + sc + ")", opacity: 0 }],
-      { duration: to ? 230 : 140, easing: "cubic-bezier(.5,0,.9,.5)" });
-    a.onfinish = done;
+      { duration: to ? 230 : 140, easing: "cubic-bezier(.5,0,.9,.5)", fill: "forwards" });
+    w._anim = a;
+    a.onfinish = function () { w._anim = null; done(); if (!keep) a.cancel(); };
   }
   function pop(w) {
     w.classList.remove("opening"); void w.offsetWidth; w.classList.add("opening");
@@ -73,6 +74,7 @@
     });
   }
   function show(w) {
+    if (w._anim) { w._anim.onfinish = null; w._anim.cancel(); w._anim = null; }
     var was = w.classList.contains("hidden"), tb = tabFor(w);
     if (tb) tb.hidden = false;
     w.classList.remove("hidden");
@@ -81,7 +83,7 @@
     if (small()) w.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function toggleMax(w) {
-    if (small()) return;
+    if (small() || !$('.title-bar-controls [aria-label="Maximize"], .title-bar-controls [aria-label="Restore"]', w)) return;
     floatAll();
     var a = area.getBoundingClientRect();
     if (w.classList.contains("max")) {
@@ -105,7 +107,7 @@
       b.addEventListener("click", function () {
         var a = b.getAttribute("aria-label");
         if (a === "Maximize" || a === "Restore") { toggleMax(w); return; }
-        if (home) { shrink(w, function () { location.href = home; }); return; }
+        if (home) { shrink(w, function () { location.href = home; }, true); return; }
         if (a === "Close") { var tb = tabFor(w); if (tb) tb.hidden = true; }
         hide(w);
       });
@@ -139,6 +141,10 @@
     });
   });
   if (wins.length) front(wins[0]);
+  /* coming back with the browser's back button: undo a half-finished close */
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) wins.forEach(function (w) { if (w.getAnimations) w.getAnimations().forEach(function (a) { a.cancel(); }); w._anim = null; });
+  });
   $$(".tasks [data-win]").forEach(function (t) {
     t.addEventListener("click", function () {
       var w = document.getElementById(t.getAttribute("data-win"));
@@ -153,7 +159,11 @@
   $$("a[data-win]").forEach(function (a) {
     var w = document.getElementById(a.getAttribute("data-win"));
     if (!w || !w.classList.contains("win")) return;
-    a.addEventListener("click", function (e) { e.preventDefault(); closeMenu(); show(w); });
+    a.addEventListener("click", function (e) {
+      e.preventDefault(); closeMenu(); show(w);
+      var to = document.getElementById(a.getAttribute("data-to") || "");
+      if (to) { var box = to.closest(".notepad"); if (box) box.scrollTop += to.getBoundingClientRect().top - box.getBoundingClientRect().top - 6; }
+    });
   });
   $$(".dicons a").forEach(function (a) {
     a.addEventListener("click", function () {
@@ -232,6 +242,10 @@
     });
     var want = location.hash && $('[aria-controls="' + location.hash.slice(1) + '"]', list);
     pick(want || tabs[0]);
+    window.addEventListener("hashchange", function () {
+      var t = location.hash && $('[aria-controls="' + location.hash.slice(1) + '"]', list);
+      if (t) pick(t);
+    });
   });
 
   /* clock and visitor counter */
@@ -313,7 +327,7 @@
   if (boot) {
     var seen = false;
     try { seen = sessionStorage.getItem("appsir-booted") === "1"; } catch (e) {}
-    if (!seen && !calm() && window.innerWidth > 760) {
+    if (!seen && !calm() && !small()) {
       try { sessionStorage.setItem("appsir-booted", "1"); } catch (e) {}
       var frame = $("#boot-frame"), log = $("#boot-log"), timers = [], done = false;
       var lines = ["AppSir BIOS v1.09", "Copyright (C) AppSir, Inc.", "", "CPU: AppSir 486DX2-66", "Memory Test: 16384K OK", "",
