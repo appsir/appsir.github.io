@@ -238,7 +238,7 @@ img { max-width: 100%; }
 .cart .thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; image-rendering: auto; }
 .cart:hover .thumb, .cart:focus .thumb { border-color: #316ac5; box-shadow: 0 0 0 2px #316ac5; }
 .cart b { font-size: 11px; font-weight: normal; }
-.cart small { color: #666; font-size: 10px; }
+.cart small { color: #666; font-size: 11px; }
 .gcover { display: block; width: 220px; height: auto; flex: none; padding: 4px; background: #fff; border: 1px solid #c5c2b2; box-shadow: 2px 2px 4px rgba(0, 0, 0, .15); }
 @media (max-width: 760px), (max-height: 480px), (max-width: 1100px) and (orientation: portrait) {
   .deskrow { display: block; }
@@ -419,3 +419,5 @@ body.xp { background: #000; }
 .about td { overflow-wrap: anywhere; }
 button.btnlink { min-width: 0; min-height: 0; font: 12px Tahoma, Verdana, sans-serif; color: #000; cursor: pointer; padding: 2px 14px; }
 .about-desk .btns .btnlink { min-width: 64px; justify-content: center; }
+
+.stores { align-items: center; }
